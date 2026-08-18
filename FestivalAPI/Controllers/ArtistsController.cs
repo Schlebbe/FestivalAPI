@@ -34,6 +34,50 @@ namespace FestivalAPI.Controllers
 
             return await Task.FromResult(Ok(artist));
         }
+
+        [HttpPost]
+        [Route("artists")]
+        public async Task<ActionResult<Artist>> AddArtist([FromBody] Artist artist)
+        {
+            var newId = _Artists.Max(a => a.Id) + 1;
+            artist.Id = newId;
+            _Artists.Add(artist);
+
+            return await Task.FromResult(Created("api/artists", artist));
+        }
+
+        [HttpPatch]
+        [Route("artists")]
+        public async Task<ActionResult<Artist>> UpdateArtist([FromBody] Artist artist)
+        {
+            var existingArtist = _Artists.FirstOrDefault(a => a.Id == artist.Id);
+
+            if (existingArtist == null)
+            {
+                return NotFound();
+            }
+
+            _Artists.Remove(existingArtist);
+            _Artists.Add(artist);
+
+            return await Task.FromResult(Ok(artist));
+        }
+
+        [HttpDelete]
+        [Route("artists/{id}")]
+        public async Task<ActionResult<Artist>> DeleteArtist(int id)
+        {
+            var artist = _Artists.FirstOrDefault(a => a.Id == id);
+
+            if (artist == null)
+            {
+                return NotFound();
+            }
+
+            _Artists.Remove(artist);
+
+            return await Task.FromResult(Ok());
+        }
+
     }
 }
-
