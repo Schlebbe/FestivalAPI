@@ -1,3 +1,5 @@
+using Scalar.AspNetCore;
+
 public partial class Program
 {
     private static void Main(string[] args)
@@ -16,6 +18,7 @@ public partial class Program
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
+            app.MapScalarApiReference();
         }
 
         app.UseHttpsRedirection();
